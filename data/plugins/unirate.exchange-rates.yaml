@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
+id: unirate.exchange-rates
+name: "UniRate Exchange Rates"
+description: "Fetches currency exchange rates (and optionally EU VAT rates) at build time and adds an <ExchangeRate /> component, so docs and pricing pages can show converted prices without a client-side API key."
+preview: null
+website: "https://unirateapi.com"
+source: "https://github.com/UniRate-API/docusaurus-plugin-unirate"
+author: "UniRate-API"
+tags:
+  - "api"
+  - "integration"
+minimumVersion: "3.0.0"
+status: "maintained"
+npmPackages:
+  - "docusaurus-plugin-unirate"
