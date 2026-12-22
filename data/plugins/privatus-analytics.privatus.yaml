@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
+id: privatus-analytics.privatus
+name: Privatus Analytics
+description: A Docusaurus plugin to add privacy-friendly, cookie-free Privatus Analytics to your site.
+preview: null
+website: https://privatusanalytics.com
+source: https://github.com/Privatus-Analytics/js/tree/main/docusaurus
+author: Privatus-Analytics
+tags:
+  - analytics
+  - integration
+minimumVersion: 2.0.0
+status: maintained
+npmPackages:
+  - docusaurus-plugin-privatus
