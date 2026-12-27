@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
+id: lomen.lomen-analytics
+name: Lomen Analytics
+description: Adds Lomen Analytics, hosted website analytics that sets no cookies, to production builds of your Docusaurus site. Needs a Lomen account.
+preview: null
+website: https://lomenanalytics.com/?utm_source=docusaurus&utm_medium=directory&utm_campaign=launch-directories
+source: https://github.com/MrBananKaka123/docusaurus-plugin-lomen
+author: MrBananKaka123
+tags:
+  - analytics
+  - integration
+minimumVersion: 3.0.0
+status: maintained
+npmPackages:
+  - docusaurus-plugin-lomen
