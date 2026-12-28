@@ -37,7 +37,7 @@ jobs:
               per_page: 100,
             });
             const closesIssue = new RegExp(`Closes #${issueNumber}\\b`);
-            const existingPr = pulls.find(p => p.user.login === 'github-actions[bot]' && closesIssue.test(p.body ?? ''));
+            const existingPr = pulls.find(p => closesIssue.test(p.body ?? ''));
             if (existingPr) {
               core.info(`PR already exists for this issue: ${existingPr.html_url}`);
               return;
