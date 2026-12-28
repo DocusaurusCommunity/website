@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
+id: itzshoaib.remark-prompt
+name: "remark-prompt"
+description: "Turns Markdown code blocks into AI prompts readers can copy, or open in Claude, ChatGPT or Cursor."
+preview: "https://remark-prompt.sohab.dev/share.png"
+website: "https://remark-prompt.sohab.dev/docs/setup/docusaurus/"
+source: "https://github.com/ITZSHOAIB/remark-prompt"
+author: "ITZSHOAIB"
+tags:
+  - "content"
+  - "markdown"
+  - "integration"
+minimumVersion: null
+status: "maintained"
+npmPackages:
+  - "remark-prompt"
