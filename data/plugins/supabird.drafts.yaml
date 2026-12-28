@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
 id: supabird.drafts
 name: "SupaBird Drafts"
-description: "After a production build, saves a SupaBird draft for each new blog post, so you can review and schedule it for social media. Needs a SupaBird Pro or trial account."
+description: "After a production build, saves a SupaBird draft for each new blog post, so you can review and schedule it for social media. Needs a SupaBird paid plan or free trial."
 preview: null
 website: "https://supabird.io"
 source: "https://github.com/Farid18baku/docusaurus-plugin-supabird"
