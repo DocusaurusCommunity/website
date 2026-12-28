@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
+id: grades.reviews
+name: "Grades.com Reviews"
+description: "Adds a <GradesReviews /> theme component that shows a business's reviews from Google and other review sites with a Grades.com review widget, in React pages and MDX. New reviews appear without a rebuild."
+preview: null
+website: "https://www.grades.com"
+source: "https://github.com/smart-sites/docusaurus-plugin-grades-reviews"
+author: "smart-sites"
+tags:
+  - "integration"
+  - "content"
+minimumVersion: "3.0.0"
+status: "maintained"
+npmPackages:
+  - "docusaurus-plugin-grades-reviews"
