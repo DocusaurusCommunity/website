@@ -2,7 +2,7 @@ name: Create Plugin PR from Issue
 
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
 
 permissions:
   contents: write
@@ -11,8 +11,16 @@ permissions:
 
 jobs:
   create-pr:
-    if: contains(github.event.issue.labels.*.name, 'plugin-submission')
+    # The two branches are mutually exclusive: a form submission fires both `opened` and `labeled`.
+    if: >-
+      (github.event.action == 'labeled' && github.event.label.name == 'plugin-submission') ||
+      (github.event.action == 'opened' &&
+      !contains(github.event.issue.labels.*.name, 'plugin-submission') &&
+      contains(github.event.issue.body, '### Plugin name') &&
+      contains(github.event.issue.body, '### Plugin ID'))
     runs-on: ubuntu-latest
+    concurrency:
+      group: plugin-pr-${{ github.event.issue.number }}
     steps:
       - uses: actions/github-script@v9
         with:
@@ -21,6 +29,29 @@ jobs:
             const body = context.payload.issue.body ?? '';
             const issueNumber = context.payload.issue.number;
             const issueUrl = context.payload.issue.html_url;
+
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+              per_page: 100,
+            });
+            const closesIssue = new RegExp(`Closes #${issueNumber}\\b`);
+            const existingPr = pulls.find(p => closesIssue.test(p.body ?? ''));
+            if (existingPr) {
+              core.info(`PR already exists for this issue: ${existingPr.html_url}`);
+              return;
+            }
+
+            // Issues created through the API by non-collaborators arrive without the template label.
+            if (context.payload.action === 'opened') {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                labels: ['plugin-submission'],
+              });
+            }
 
             function parseField(body, heading) {
               const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
