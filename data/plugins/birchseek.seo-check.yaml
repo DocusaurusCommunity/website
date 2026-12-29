@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://docusaurus.community/schema/plugin/1.0.0.json
+id: birchseek.seo-check
+name: "BirchSeek SEO Check"
+description: "Checks the SEO of each page at build time: titles, descriptions, headings, alt texts, links and figures with no source."
+preview: null
+website: "https://github.com/birchseek/integrations/tree/main/docusaurus"
+source: "https://github.com/birchseek/integrations/tree/main/docusaurus"
+author: "birchseek"
+tags:
+  - "utility"
+  - "seo"
+minimumVersion: "3.0.0"
+status: "maintained"
+npmPackages:
+  - "@birchseek/docusaurus-plugin"
